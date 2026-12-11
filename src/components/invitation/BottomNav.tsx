@@ -71,18 +71,12 @@ export function BottomNav({ visible }: BottomNavProps) {
                       href={`#${item.id}`}
                       aria-current={active ? "true" : undefined}
                       className={cn(
-                        "relative flex min-h-[3.25rem] flex-col items-center justify-center gap-0.5 rounded-full text-[11px] font-semibold transition-colors duration-150 md:text-xs",
-                        active ? "text-canvas" : "text-ink/80 hover:text-cabernet",
+                        "relative flex min-h-[3.25rem] flex-col items-center justify-center gap-0.5 rounded-full text-[11px] font-semibold transition-colors duration-200 md:text-xs",
+                        active
+                          ? "bg-cabernet text-canvas shadow-sm"
+                          : "text-ink/85 hover:bg-cabernet/10 hover:text-cabernet",
                       )}
                     >
-                      {active && (
-                        <motion.span
-                          layoutId="bottom-nav-active"
-                          aria-hidden="true"
-                          className="absolute inset-0 rounded-full bg-cabernet"
-                          transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                        />
-                      )}
                       <Icon className="relative z-10 h-[18px] w-[18px]" aria-hidden="true" />
                       <span className="relative z-10">{item.label}</span>
                     </a>
