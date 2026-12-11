@@ -5,6 +5,7 @@ import { useState } from "react";
 import { SectionHeading } from "@/components/invitation/SectionHeading";
 import { AnimatedButton } from "@/components/ui/AnimatedButton";
 import { RevealCard } from "@/components/ui/RevealCard";
+import { TiltCard } from "@/components/ui/TiltCard";
 import { giftAccounts, type GiftAccount } from "@/lib/content";
 import { useTimedFlag } from "@/lib/hooks";
 import { copyText } from "@/lib/utils";
@@ -20,7 +21,8 @@ function AccountCard({ account }: { account: GiftAccount }) {
   }
 
   return (
-    <article className="relative overflow-hidden rounded-3xl border border-cabernet bg-cabernet p-6 text-creme shadow-lg transition duration-300 ease-out hover:-translate-y-1.5 hover:border-cabernet/40 hover:shadow-xl md:p-8">
+    <TiltCard spotlightTone="light">
+      <article className="relative overflow-hidden rounded-3xl border border-cabernet bg-cabernet p-6 text-creme shadow-lg transition-shadow duration-300 ease-out hover:shadow-xl md:p-8">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -right-14 -top-14 h-44 w-44 rounded-full border border-creme/15"
@@ -73,6 +75,7 @@ function AccountCard({ account }: { account: GiftAccount }) {
           : ""}
       </p>
     </article>
+    </TiltCard>
   );
 }
 

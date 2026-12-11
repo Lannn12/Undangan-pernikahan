@@ -1,23 +1,47 @@
+"use client";
+
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import Image from "next/image";
+import { useRef } from "react";
 import { Countdown } from "@/components/invitation/Countdown";
 import { RevealCard } from "@/components/ui/RevealCard";
 import { bride, groom, heroPhoto, weddingDate } from "@/lib/content";
 
 export function HeroSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const reducedMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+
+  const photoY = useTransform(scrollYProgress, [0, 1], ["0%", "12%"]);
+  const photoScale = useTransform(scrollYProgress, [0, 1], [1, 1.07]);
+
   return (
-    <section id="home" aria-labelledby="hero-title" className="relative scroll-mt-0 bg-canvas">
+    <section
+      ref={sectionRef}
+      id="home"
+      aria-labelledby="hero-title"
+      className="relative scroll-mt-0 bg-canvas"
+    >
       <div className="md:mx-auto md:max-w-2xl md:px-10 md:py-16 lg:grid lg:max-w-6xl lg:grid-cols-12 lg:items-center lg:gap-12 lg:py-20 xl:gap-16">
         <div className="md:mx-auto md:w-full md:max-w-md md:rounded-t-[999px] md:border md:border-creme md:bg-canvas md:p-2.5 md:shadow-sm lg:col-span-5 lg:max-w-none">
           <div className="relative aspect-[10/11] w-full overflow-hidden bg-creme/50 md:aspect-[4/5] md:rounded-t-[999px]">
-            <Image
-              src={heroPhoto.src}
-              alt={heroPhoto.alt}
-              fill
-              sizes="(max-width: 767px) 100vw, (max-width: 1023px) 448px, 460px"
-              loading="eager"
-              fetchPriority="high"
-              className="object-cover object-[58%_center]"
-            />
+            <motion.div
+              className="relative h-full w-full will-change-transform"
+              style={reducedMotion ? undefined : { y: photoY, scale: photoScale }}
+            >
+              <Image
+                src={heroPhoto.src}
+                alt={heroPhoto.alt}
+                fill
+                sizes="(max-width: 767px) 100vw, (max-width: 1023px) 448px, 460px"
+                loading="eager"
+                fetchPriority="high"
+                className="object-cover object-[58%_center]"
+              />
+            </motion.div>
             <div
               aria-hidden="true"
               className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-canvas via-canvas/70 to-transparent md:hidden"

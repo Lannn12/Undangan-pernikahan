@@ -6,6 +6,7 @@ import { useId, useState } from "react";
 import { SectionHeading } from "@/components/invitation/SectionHeading";
 import { AnimatedButton, AnimatedLink } from "@/components/ui/AnimatedButton";
 import { RevealCard } from "@/components/ui/RevealCard";
+import { TiltCard } from "@/components/ui/TiltCard";
 import { events, googleCalendarUrl, type WeddingEvent } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
@@ -17,7 +18,8 @@ function EventCard({ event }: { event: WeddingEvent }) {
   const menuId = useId();
 
   return (
-    <article className="relative rounded-3xl border border-creme bg-canvas p-6 text-center shadow-sm transition duration-300 ease-out hover:-translate-y-1.5 hover:border-cabernet/40 hover:shadow-xl md:p-8">
+    <TiltCard spotlightTone="dark">
+      <article className="relative rounded-3xl border border-creme bg-canvas p-6 text-center shadow-sm transition-colors duration-300 ease-out hover:border-cabernet/40 hover:shadow-xl md:p-8">
       <span
         aria-hidden="true"
         className="pointer-events-none absolute left-3.5 top-3.5 h-3.5 w-3.5 border-l border-t border-cabernet/35"
@@ -132,6 +134,7 @@ function EventCard({ event }: { event: WeddingEvent }) {
         </div>
       </div>
     </article>
+    </TiltCard>
   );
 }
 
