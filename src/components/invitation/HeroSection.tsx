@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { ChevronDown } from "lucide-react";
 import Image from "next/image";
 import { useRef } from "react";
 import { Countdown } from "@/components/invitation/Countdown";
@@ -17,6 +18,7 @@ export function HeroSection() {
 
   const photoY = useTransform(scrollYProgress, [0, 1], ["0%", "12%"]);
   const photoScale = useTransform(scrollYProgress, [0, 1], [1, 1.07]);
+  const cueOpacity = useTransform(scrollYProgress, [0, 0.14], [1, 0]);
 
   return (
     <section
@@ -88,6 +90,17 @@ export function HeroSection() {
               doa restu pada hari bahagia kami.
             </p>
           </RevealCard>
+
+          <motion.div
+            aria-hidden="true"
+            style={reducedMotion ? undefined : { opacity: cueOpacity }}
+            className="mt-5 flex flex-col items-center gap-1 text-cabernet/75 md:hidden"
+          >
+            <span className="text-[11px] font-semibold uppercase tracking-[0.22em]">
+              Gulir untuk melihat detail
+            </span>
+            <ChevronDown className="h-4 w-4" />
+          </motion.div>
         </div>
       </div>
     </section>

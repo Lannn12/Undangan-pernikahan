@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, MotionConfig, motion } from "framer-motion";
+import { AnimatePresence, MotionConfig, motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import { Music, Pause } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { BottomNav } from "@/components/invitation/BottomNav";
@@ -30,6 +30,13 @@ export function InvitationShell({ guestName }: InvitationShellProps) {
   const [showTrackToast, triggerTrackToast] = useTimedFlag(3800);
   const audioRef = useRef<HTMLAudioElement>(null);
   const resumeOnVisibleRef = useRef(false);
+  const reducedMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll();
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 200,
+    damping: 30,
+    restDelta: 0.001,
+  });
 
   // Halaman tidak bisa digulir selama cover masih tertutup.
   useEffect(() => {
@@ -93,6 +100,14 @@ export function InvitationShell({ guestName }: InvitationShellProps) {
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
       />
+
+      {opened && (
+        <motion.div
+          aria-hidden="true"
+          style={{ scaleX: reducedMotion ? scrollYProgress : smoothProgress }}
+          className="pointer-events-none fixed inset-x-0 top-0 z-50 h-[2px] origin-left bg-gradient-to-r from-cabernet via-cabernet to-foliage"
+        />
+      )}
 
       <div className="relative min-h-screen w-full overflow-x-clip bg-canvas">
         {/* inert: isi undangan tidak bisa difokus selama cover masih tertutup. */}

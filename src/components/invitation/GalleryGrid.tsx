@@ -40,12 +40,16 @@ export function GalleryGrid() {
             const isLoaded = loaded.has(photo.src);
 
             return (
-              <RevealCard key={photo.src} className="mb-3 break-inside-avoid md:mb-4">
+              <RevealCard
+                key={photo.src}
+                delay={(index % 2) * 0.08}
+                className="mb-3 break-inside-avoid md:mb-4"
+              >
                 <button
                   type="button"
                   aria-label={`Buka ${photo.alt} dalam ukuran penuh`}
                   onClick={() => setActiveIndex(index)}
-                  className="group relative block w-full overflow-hidden rounded-2xl border border-creme bg-creme/50 shadow-sm transition duration-300 ease-out hover:-translate-y-1.5 hover:border-cabernet/40 hover:shadow-xl"
+                  className="group relative block w-full overflow-hidden rounded-2xl border border-creme bg-creme/50 shadow-sm transition duration-300 ease-out hover:-translate-y-1.5 hover:border-cabernet/40 hover:shadow-xl active:scale-[0.98]"
                   // Rasio dikunci dari dimensi asli agar tidak terjadi layout shift.
                   style={{ aspectRatio: `${photo.width} / ${photo.height}` }}
                 >
