@@ -17,7 +17,23 @@ function EventCard({ event }: { event: WeddingEvent }) {
   const menuId = useId();
 
   return (
-    <article className="rounded-3xl border border-creme bg-canvas p-6 text-center shadow-sm transition duration-300 ease-out hover:-translate-y-1.5 hover:border-cabernet/40 hover:shadow-xl md:p-8">
+    <article className="relative rounded-3xl border border-creme bg-canvas p-6 text-center shadow-sm transition duration-300 ease-out hover:-translate-y-1.5 hover:border-cabernet/40 hover:shadow-xl md:p-8">
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute left-3.5 top-3.5 h-3.5 w-3.5 border-l border-t border-cabernet/35"
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute right-3.5 top-3.5 h-3.5 w-3.5 border-r border-t border-cabernet/35"
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-3.5 left-3.5 h-3.5 w-3.5 border-b border-l border-cabernet/35"
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-3.5 right-3.5 h-3.5 w-3.5 border-b border-r border-cabernet/35"
+      />
       <h3 className="font-display text-3xl font-semibold leading-tight text-cabernet">
         {event.title}
       </h3>

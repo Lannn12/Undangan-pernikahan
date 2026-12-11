@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { BottomNav } from "@/components/invitation/BottomNav";
 import { CoupleSection } from "@/components/invitation/CoupleSection";
 import { CoverOverlay } from "@/components/invitation/CoverOverlay";
+import { DressCodeSection } from "@/components/invitation/DressCodeSection";
 import { EventCards } from "@/components/invitation/EventCards";
 import { GalleryGrid } from "@/components/invitation/GalleryGrid";
 import { GiftCard } from "@/components/invitation/GiftCard";
@@ -13,6 +14,7 @@ import { HeroSection } from "@/components/invitation/HeroSection";
 import { RsvpSection } from "@/components/invitation/RsvpSection";
 import { RevealCard } from "@/components/ui/RevealCard";
 import { bride, groom, weddingAudio, weddingDate } from "@/lib/content";
+import { useTimedFlag } from "@/lib/hooks";
 import { lockScroll } from "@/lib/utils";
 
 type InvitationShellProps = {
@@ -25,6 +27,7 @@ const DEFAULT_GUEST_LABEL = "Tamu Undangan";
 export function InvitationShell({ guestName }: InvitationShellProps) {
   const [opened, setOpened] = useState(false);
   const [playing, setPlaying] = useState(false);
+  const [showTrackToast, triggerTrackToast] = useTimedFlag(3800);
   const audioRef = useRef<HTMLAudioElement>(null);
   const resumeOnVisibleRef = useRef(false);
 
@@ -59,7 +62,10 @@ export function InvitationShell({ guestName }: InvitationShellProps) {
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     setOpened(true);
     // Dipanggil langsung di dalam event klik agar tidak diblokir kebijakan autoplay browser.
-    void audioRef.current?.play().catch(() => {});
+    void audioRef.current
+      ?.play()
+      .then(() => triggerTrackToast())
+      .catch(() => {});
   }
 
   function handleToggleAudio() {
@@ -68,7 +74,10 @@ export function InvitationShell({ guestName }: InvitationShellProps) {
 
     resumeOnVisibleRef.current = false;
     if (audio.paused) {
-      void audio.play().catch(() => {});
+      void audio
+        .play()
+        .then(() => triggerTrackToast())
+        .catch(() => {});
     } else {
       audio.pause();
     }
@@ -89,6 +98,7 @@ export function InvitationShell({ guestName }: InvitationShellProps) {
         {/* inert: isi undangan tidak bisa difokus selama cover masih tertutup. */}
         <main inert={!opened} className="pb-28 md:pb-32">
           <HeroSection />
+          <DressCodeSection />
           <CoupleSection />
           <EventCards />
           <GalleryGrid />
@@ -113,29 +123,47 @@ export function InvitationShell({ guestName }: InvitationShellProps) {
         </main>
       </div>
 
-      <AnimatePresence>
-        {opened && (
-          <motion.button
-            key="music-toggle"
-            type="button"
-            aria-pressed={playing}
-            aria-label={playing ? "Jeda musik latar" : "Putar musik latar"}
-            title={weddingAudio.title}
-            onClick={handleToggleAudio}
-            initial={{ opacity: 0, scale: 0.85 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.85 }}
-            transition={{ duration: 0.35, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed right-4 top-4 z-40 grid h-12 w-12 place-items-center rounded-full border border-white/60 bg-cabernet text-canvas shadow-lg shadow-cabernet/25 transition-colors hover:bg-cabernet/90 active:scale-95 md:right-6 md:top-6"
-          >
-            {playing ? (
-              <Pause className="h-5 w-5" aria-hidden="true" />
-            ) : (
-              <Music className="h-5 w-5" aria-hidden="true" />
-            )}
-          </motion.button>
-        )}
-      </AnimatePresence>
+      <div className="pointer-events-none fixed right-4 top-4 z-40 flex items-center gap-2.5 md:right-6 md:top-6">
+        <AnimatePresence>
+          {opened && playing && showTrackToast && (
+            <motion.p
+              key="track-toast"
+              role="status"
+              initial={{ opacity: 0, x: 10 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: 10 }}
+              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              className="max-w-[13rem] truncate rounded-full border border-creme/30 bg-ink/95 px-3.5 py-2 text-xs font-medium tracking-wide text-canvas shadow-lg sm:max-w-xs"
+            >
+              {weddingAudio.title}
+            </motion.p>
+          )}
+        </AnimatePresence>
+
+        <AnimatePresence>
+          {opened && (
+            <motion.button
+              key="music-toggle"
+              type="button"
+              aria-pressed={playing}
+              aria-label={playing ? "Jeda musik latar" : "Putar musik latar"}
+              title={weddingAudio.title}
+              onClick={handleToggleAudio}
+              initial={{ opacity: 0, scale: 0.85 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.85 }}
+              transition={{ duration: 0.35, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
+              className="pointer-events-auto grid h-12 w-12 shrink-0 place-items-center rounded-full border border-white/60 bg-cabernet text-canvas shadow-lg shadow-cabernet/25 transition-colors hover:bg-cabernet/90 active:scale-95"
+            >
+              {playing ? (
+                <Pause className="h-5 w-5" aria-hidden="true" />
+              ) : (
+                <Music className="h-5 w-5" aria-hidden="true" />
+              )}
+            </motion.button>
+          )}
+        </AnimatePresence>
+      </div>
 
       <BottomNav visible={opened} />
       <CoverOverlay

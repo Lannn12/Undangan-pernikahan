@@ -38,6 +38,11 @@ export type GiftAccount = {
   holder: string;
 };
 
+export type DressCodeColor = {
+  name: string;
+  swatch: string;
+};
+
 function mapsSearchUrl(query: string): string {
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 }
@@ -86,6 +91,22 @@ export const bride: Person = {
 export const weddingAudio = {
   src: `/audio/${encodeURIComponent("Bruno Mars - Risk It All [Official Music Video].mp3")}`,
   title: "Risk It All - Bruno Mars",
+} as const;
+
+export const openingQuote = {
+  text: "Dua jiwa yang dipertemukan dalam satu langkah, berjanji saling menjaga dalam setiap musim kehidupan.",
+  attribution: "Argha & Queensy",
+} as const;
+
+export const dressCode = {
+  title: "Dress Code",
+  description:
+    "Dengan segala hormat, kami mengundang Bapak/Ibu/Saudara/i untuk mengenakan busana bernuansa berikut.",
+  colors: [
+    { name: "Ivory", swatch: "#F7F4F0" },
+    { name: "Navy", swatch: "#1E2B45" },
+    { name: "Blush Pink", swatch: "#E3B4B8" },
+  ] satisfies DressCodeColor[],
 } as const;
 
 export const heroPhoto: Photo = {
