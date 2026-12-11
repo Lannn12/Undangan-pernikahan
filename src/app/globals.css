@@ -1,0 +1,248 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* overflow hanya di <html> supaya kunci scroll (lihat lockScroll) bekerja di viewport. */
+  html {
+    scroll-behavior: smooth;
+    scrollbar-gutter: stable;
+    overflow-x: hidden;
+    accent-color: #613b44;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    background-color: #f7f4f0;
+    color: #2c2224;
+    font-family: var(--font-body), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: rgb(97 59 68 / 0.18);
+    color: #2c2224;
+  }
+
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label[for],
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]),
+  [role="switch"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  input:disabled,
+  textarea:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid #613b44;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Skeleton bertema: dasar Creme 50% dengan kilau Background Base. */
+  .shimmer-skeleton {
+    background-color: rgb(218 209 197 / 0.5);
+    background-image: linear-gradient(
+      100deg,
+      rgb(247 244 240 / 0) 20%,
+      rgb(247 244 240 / 0.95) 50%,
+      rgb(247 244 240 / 0) 80%
+    );
+    background-size: 200% 100%;
+    background-repeat: no-repeat;
+    animation: shimmer 1.6s linear infinite;
+  }
+
+  /* Kilau diagonal yang melintas pada tombol CTA utama. */
+  .btn-sheen {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .btn-sheen::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 40%;
+    background-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      var(--sheen-color, rgb(255 255 255 / 0.38)) 50%,
+      transparent 100%
+    );
+    transform: translateX(-150%) skewX(-20deg);
+    animation: sheen 2.8s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .btn-sheen:disabled::after,
+  .btn-sheen[aria-busy="true"]::after {
+    animation: none;
+    opacity: 0;
+  }
+
+  /* Bingkai melengkung untuk potret mempelai. */
+  .arch-frame {
+    border-radius: 999px 999px 0 0;
+    overflow: hidden;
+  }
+
+  /*
+   * Layar sambutan (SplashScreen). Keadaan dasar setiap kelas adalah keadaan
+   * akhirnya, sehingga tanpa animasi (reduced motion) semua elemen tetap tampil.
+   */
+  .splash-arch {
+    animation: splash-arch 1.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .splash-rise {
+    animation: splash-rise 1.05s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .splash-fade {
+    animation: splash-fade 1.05s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  /* Lingkaran monogram digambar memakai pathLength=1 pada elemen <circle>. */
+  .splash-ring {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+    animation: splash-ring 1.95s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .splash-spark {
+    opacity: 0.65;
+    transform: translate(-50%, -50%) rotate(45deg);
+    animation: splash-spark 3s ease-in-out infinite both;
+  }
+
+  .splash-glow {
+    opacity: 0.72;
+    animation: splash-glow 4s ease-in-out infinite;
+  }
+
+  /* SplashScreen menutup dirinya saat animasi ini selesai. */
+  .splash-progress {
+    transform-origin: left center;
+    animation: splash-progress 2.3s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+  }
+}
+
+@keyframes splash-arch {
+  from {
+    opacity: 0;
+    transform: scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes splash-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes splash-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes splash-ring {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes splash-spark {
+  0%,
+  100% {
+    opacity: 0.28;
+    transform: translate(-50%, -50%) rotate(45deg) scale(0.82);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) rotate(45deg) scale(1);
+  }
+}
+
+@keyframes splash-glow {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.92;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes splash-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .splash-arch,
+  .splash-rise,
+  .splash-fade,
+  .splash-ring,
+  .splash-spark,
+  .splash-glow,
+  .splash-progress {
+    animation: none;
+  }
+
+  .shimmer-skeleton {
+    animation: none;
+    background-image: none;
+  }
+
+  .btn-sheen::after {
+    animation: none;
+    opacity: 0;
+  }
+}
