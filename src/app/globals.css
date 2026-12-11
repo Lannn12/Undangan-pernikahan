@@ -146,6 +146,19 @@
     transform-origin: left center;
     animation: splash-progress 2.3s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
   }
+
+  /* Cover pembuka bergaya noir dengan Ken Burns dan kemunculan bertahap. */
+  .cover-ken-burns {
+    animation: cover-ken-burns 18s cubic-bezier(0.25, 0.1, 0.25, 1) both;
+  }
+
+  .cover-zoom-in {
+    animation: cover-zoom-in 1.05s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .cover-fade-up {
+    animation: cover-fade-up 0.95s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
 }
 
 @keyframes splash-arch {
@@ -221,6 +234,37 @@
   }
 }
 
+@keyframes cover-ken-burns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.12);
+  }
+}
+
+@keyframes cover-zoom-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes cover-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -232,7 +276,10 @@
   .splash-ring,
   .splash-spark,
   .splash-glow,
-  .splash-progress {
+  .splash-progress,
+  .cover-ken-burns,
+  .cover-zoom-in,
+  .cover-fade-up {
     animation: none;
   }
 

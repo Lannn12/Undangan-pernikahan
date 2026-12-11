@@ -5,7 +5,6 @@ import {
   CoverContent,
 } from "@/components/invitation/CoverContent";
 import { InvitationShell } from "@/components/invitation/InvitationShell";
-import { SplashScreen } from "@/components/invitation/SplashScreen";
 import { ShimmerSkeleton } from "@/components/ui/ShimmerSkeleton";
 import { normalizeGuestName } from "@/lib/rsvp";
 
@@ -17,15 +16,11 @@ type HomePageProps = {
 
 export default function HomePage({ searchParams }: HomePageProps) {
   return (
-    <>
-      {/* Di luar Suspense agar ikut shell statis dan tampil sejak HTML pertama tiba. */}
-      <SplashScreen />
-      {/* Parameter ?to= baru diketahui saat ada permintaan. Selama itu, cover
-          dengan skeleton nama tamu menjadi shell statis halaman. */}
-      <Suspense fallback={<CoverFallback />}>
-        <Invitation searchParams={searchParams} />
-      </Suspense>
-    </>
+    /* Parameter ?to= baru diketahui saat ada permintaan. Selama itu, cover
+       dengan skeleton nama tamu menjadi shell statis halaman. */
+    <Suspense fallback={<CoverFallback />}>
+      <Invitation searchParams={searchParams} />
+    </Suspense>
   );
 }
 
