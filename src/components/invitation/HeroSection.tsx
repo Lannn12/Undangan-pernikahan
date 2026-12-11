@@ -16,7 +16,7 @@ export function HeroSection() {
               sizes="(max-width: 767px) 100vw, (max-width: 1023px) 448px, 460px"
               loading="eager"
               fetchPriority="high"
-              className="object-cover"
+              className="object-cover object-[58%_center]"
             />
             <div
               aria-hidden="true"

@@ -95,7 +95,7 @@ export function CoverContent({ guestSlot, actionSlot }: CoverContentProps) {
                 sizes="176px"
                 loading="eager"
                 fetchPriority="high"
-                className="object-cover"
+                className="object-cover object-[58%_center]"
               />
             </div>
           </div>
