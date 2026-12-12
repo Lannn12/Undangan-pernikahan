@@ -110,7 +110,7 @@ export const dressCode = {
 } as const;
 
 export const heroPhoto: Photo = {
-  src: "/images/Hero.jpeg",
+  src: "/images/Hero.PNG",
   alt: "Foto utama Argha dan Queensy",
   width: 1280,
   height: 852,
@@ -155,10 +155,10 @@ export const giftAccounts: GiftAccount[] = [
 export const gallery: Photo[] = [
   { src: "/images/gallery/Foto 1.jpeg", alt: "Galeri foto 1", width: 852, height: 1280 },
   { src: "/images/gallery/Foto 2.jpeg", alt: "Galeri foto 2", width: 852, height: 1280 },
-  { src: "/images/gallery/Foto 3.jpeg", alt: "Galeri foto 3", width: 852, height: 1280 },
+  { src: "/images/gallery/Foto 3.jpeg", alt: "Galeri foto 3", width: 1064, height: 1600 },
   { src: "/images/gallery/Foto 4.jpeg", alt: "Galeri foto 4", width: 852, height: 1280 },
   { src: "/images/gallery/Foto 5.jpeg", alt: "Galeri foto 5", width: 1280, height: 852 },
-  { src: "/images/gallery/Foto 6.jpeg", alt: "Galeri foto 6", width: 852, height: 1280 },
+  { src: "/images/gallery/Foto 6.jpeg", alt: "Galeri foto 6", width: 1064, height: 1600 },
   { src: "/images/gallery/Foto 7.jpeg", alt: "Galeri foto 7", width: 852, height: 1280 },
   { src: "/images/gallery/Foto 8.jpeg", alt: "Galeri foto 8", width: 852, height: 1280 },
 ];

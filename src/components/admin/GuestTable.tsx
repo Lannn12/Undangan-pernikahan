@@ -21,7 +21,7 @@ type AttendanceFilter = "semua" | Attendance;
 const FILTERS: ReadonlyArray<{ value: AttendanceFilter; label: string }> = [
   { value: "semua", label: "Semua" },
   { value: "1_orang", label: "1 Orang" },
-  { value: "3_orang", label: "3 Orang" },
+  { value: "2_orang", label: "2 Orang" },
   { value: "tidak_datang", label: "Tidak Datang" },
 ];
 

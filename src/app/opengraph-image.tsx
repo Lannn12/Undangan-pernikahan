@@ -14,8 +14,8 @@ export const contentType = "image/png";
 
 // Pratinjau tautan (mis. di WhatsApp). Dibuat statis saat build dengan foto Hero.
 export default async function OpenGraphImage() {
-  const heroBuffer = await readFile(path.join(process.cwd(), "public", "images", "Hero.jpeg"));
-  const heroDataUri = `data:image/jpeg;base64,${heroBuffer.toString("base64")}`;
+  const heroBuffer = await readFile(path.join(process.cwd(), "public", "images", "Hero.PNG"));
+  const heroDataUri = `data:image/png;base64,${heroBuffer.toString("base64")}`;
 
   return new ImageResponse(
     (

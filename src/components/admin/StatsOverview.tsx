@@ -28,7 +28,7 @@ export function StatsOverview({ rows, loading }: StatsOverviewProps) {
     },
     {
       label: "Estimasi Tamu Hadir",
-      hint: "Akumulasi opsi 1 Orang dan 3 Orang",
+      hint: "Akumulasi opsi 1 Orang dan 2 Orang",
       value: rows.reduce((total, row) => total + row.guest_count, 0),
       icon: UserCheck,
       iconClassName: "bg-foliage/20 text-ink",

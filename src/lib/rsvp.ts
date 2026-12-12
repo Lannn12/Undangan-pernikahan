@@ -1,19 +1,19 @@
 // Tipe dan validasi RSVP. File ini aman diimpor dari client maupun server.
 
-export const ATTENDANCE_VALUES = ["tidak_datang", "1_orang", "3_orang"] as const;
+export const ATTENDANCE_VALUES = ["tidak_datang", "1_orang", "2_orang"] as const;
 
 export type Attendance = (typeof ATTENDANCE_VALUES)[number];
 
 export const GUEST_COUNT_BY_ATTENDANCE: Record<Attendance, number> = {
   tidak_datang: 0,
   "1_orang": 1,
-  "3_orang": 3,
+  "2_orang": 2,
 };
 
 export const ATTENDANCE_LABEL: Record<Attendance, string> = {
   tidak_datang: "Tidak Datang",
   "1_orang": "1 Orang",
-  "3_orang": "3 Orang",
+  "2_orang": "2 Orang",
 };
 
 export const ATTENDANCE_OPTIONS: ReadonlyArray<{
@@ -23,7 +23,7 @@ export const ATTENDANCE_OPTIONS: ReadonlyArray<{
 }> = [
   { value: "tidak_datang", label: "Tidak Datang", description: "Mohon maaf, belum bisa hadir" },
   { value: "1_orang", label: "1 Orang", description: "Saya akan hadir sendiri" },
-  { value: "3_orang", label: "3 Orang", description: "Saya hadir bertiga" },
+  { value: "2_orang", label: "2 Orang", description: "Saya hadir berdua" },
 ];
 
 export const GUEST_NAME_MAX = 80;
