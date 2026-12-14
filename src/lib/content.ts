@@ -104,8 +104,8 @@ export const dressCode = {
     "Dengan segala hormat, kami mengundang Bapak/Ibu/Saudara/i untuk mengenakan busana bernuansa berikut.",
   colors: [
     { name: "Ivory", swatch: "#F7F4F0" },
-    { name: "Navy", swatch: "#1E2B45" },
     { name: "Blush Pink", swatch: "#E3B4B8" },
+    { name: "Navy", swatch: "#1E2B45" },
   ] satisfies DressCodeColor[],
 } as const;
 
