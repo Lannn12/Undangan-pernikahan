@@ -69,7 +69,7 @@ export function DressCodeSection() {
               {dressCode.description}
             </p>
 
-            <ul className="mx-auto mt-8 flex max-w-md flex-wrap items-center justify-center gap-6 sm:gap-10">
+            <ul className="mx-auto mt-8 flex items-center justify-center gap-10 md:gap-16">
               {dressCode.colors.map((color) => (
                 <li key={color.name} className="flex flex-col items-center gap-2.5">
                   <span
