@@ -293,3 +293,10 @@
     opacity: 0;
   }
 }
+
+html { scroll-behavior: smooth; }
+*:focus-visible { outline: 2px solid #613b44; outline-offset: 2px; border-radius: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

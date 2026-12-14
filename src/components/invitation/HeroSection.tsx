@@ -6,7 +6,7 @@ import Image from "next/image";
 import { useRef } from "react";
 import { Countdown } from "@/components/invitation/Countdown";
 import { RevealCard } from "@/components/ui/RevealCard";
-import { bride, groom, heroPhoto, weddingDate } from "@/lib/content";
+import { bride, groom, heroPhoto2 as heroPhoto, weddingDate } from "@/lib/content";
 
 export function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);

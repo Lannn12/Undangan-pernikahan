@@ -116,6 +116,13 @@ export const heroPhoto: Photo = {
   height: 852,
 };
 
+export const heroPhoto2: Photo = {
+  src: "/images/Hero 2.jpeg",
+  alt: "Foto utama Argha dan Queensy 2",
+  width: 1280,
+  height: 852,
+};
+
 export const events: WeddingEvent[] = [
   {
     slug: "pemberkatan",
