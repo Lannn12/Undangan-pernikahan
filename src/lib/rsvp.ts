@@ -1,10 +1,14 @@
 // Tipe dan validasi RSVP. File ini aman diimpor dari client maupun server.
 
-export const ATTENDANCE_VALUES = ["tidak_datang", "1_orang", "2_orang"] as const;
+export const SUBMISSION_ATTENDANCE_VALUES = ["tidak_datang", "1_orang", "2_orang"] as const;
+
+// Nilai '3_orang' tetap dipertahankan untuk membaca data lama yang sudah masuk di database.
+export const ATTENDANCE_VALUES = ["tidak_datang", "1_orang", "2_orang", "3_orang"] as const;
 
 export type Attendance = (typeof ATTENDANCE_VALUES)[number];
+export type SubmissionAttendance = (typeof SUBMISSION_ATTENDANCE_VALUES)[number];
 
-export const GUEST_COUNT_BY_ATTENDANCE: Record<Attendance, number> = {
+export const GUEST_COUNT_BY_ATTENDANCE: Record<SubmissionAttendance, number> = {
   tidak_datang: 0,
   "1_orang": 1,
   "2_orang": 2,
@@ -14,10 +18,11 @@ export const ATTENDANCE_LABEL: Record<Attendance, string> = {
   tidak_datang: "Tidak Datang",
   "1_orang": "1 Orang",
   "2_orang": "2 Orang",
+  "3_orang": "3 Orang",
 };
 
 export const ATTENDANCE_OPTIONS: ReadonlyArray<{
-  value: Attendance;
+  value: SubmissionAttendance;
   label: string;
   description: string;
 }> = [
@@ -72,6 +77,13 @@ export function isAttendance(value: unknown): value is Attendance {
   return typeof value === "string" && (ATTENDANCE_VALUES as readonly string[]).includes(value);
 }
 
+export function isSubmissionAttendance(value: unknown): value is SubmissionAttendance {
+  return (
+    typeof value === "string" &&
+    (SUBMISSION_ATTENDANCE_VALUES as readonly string[]).includes(value)
+  );
+}
+
 /** Panjang dalam code point, sama dengan char_length() di PostgreSQL. */
 export function codePointLength(value: string): number {
   return Array.from(value).length;
@@ -115,7 +127,7 @@ export function validateRsvpInput(input: unknown): ValidationResult {
     return { ok: false, error: `Nama maksimal ${GUEST_NAME_MAX} karakter.` };
   }
 
-  if (!isAttendance(body.attendance)) {
+  if (!isSubmissionAttendance(body.attendance)) {
     return { ok: false, error: "Pilih salah satu konfirmasi kehadiran." };
   }
 

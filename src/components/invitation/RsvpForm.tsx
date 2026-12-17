@@ -8,11 +8,12 @@ import {
   GUEST_NAME_MAX,
   WISH_MESSAGE_MAX,
   codePointLength,
+  isSubmissionAttendance,
   normalizeGuestName,
   normalizeWishMessage,
   parseRsvpRow,
-  type Attendance,
   type RsvpRow,
+  type SubmissionAttendance,
 } from "@/lib/rsvp";
 import {
   clearStoredRsvp,
@@ -102,7 +103,9 @@ type RsvpFormFieldsProps = RsvpFormProps & {
 
 function RsvpFormFields({ ready, stored, defaultGuestName, onSubmitted }: RsvpFormFieldsProps) {
   const [guestName, setGuestName] = useState(stored?.guestName ?? defaultGuestName);
-  const [attendance, setAttendance] = useState<Attendance | null>(stored?.attendance ?? null);
+  const [attendance, setAttendance] = useState<SubmissionAttendance | null>(
+    stored && isSubmissionAttendance(stored.attendance) ? stored.attendance : null,
+  );
   const [wishMessage, setWishMessage] = useState(stored?.wishMessage ?? "");
   const [status, setStatus] = useState<ButtonStatus>("idle");
   const [error, setError] = useState<string | null>(null);

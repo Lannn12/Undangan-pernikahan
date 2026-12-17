@@ -112,15 +112,15 @@ export const dressCode = {
 export const heroPhoto: Photo = {
   src: "/images/Hero.PNG",
   alt: "Foto utama Argha dan Queensy",
-  width: 1280,
-  height: 852,
+  width: 1535,
+  height: 1024,
 };
 
 export const heroPhoto2: Photo = {
   src: "/images/Hero 2.jpeg",
   alt: "Foto utama Argha dan Queensy 2",
-  width: 1280,
-  height: 852,
+  width: 587,
+  height: 1066,
 };
 
 export const events: WeddingEvent[] = [
